@@ -597,7 +597,7 @@ class GameManager:
             self.font_large = pygame.font.SysFont('arial', 72)
             self.font_medium = pygame.font.SysFont('arial', 48)
             self.font_small = pygame.font.SysFont('arial', 28)
-        except:
+        except Exception:
             self.font_large = pygame.font.Font(None, 72)
             self.font_medium = pygame.font.Font(None, 48)
             self.font_small = pygame.font.Font(None, 28)
@@ -813,8 +813,4 @@ class GameManager:
 # Oyunu başlat
 if __name__ == "__main__":
     game = GameManager()
-    if sys.platform == "emscripten":
-        import asyncio
-        asyncio.run(game.run())
-    else:
-        asyncio.run(game.run())
+    asyncio.run(game.run())
